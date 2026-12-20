@@ -57,9 +57,16 @@ class PrestamoValidatorTest {
         comprobar(SOLICITUD.replace("20.345.678-6", "20345678-6"),
                 new ErrorValidacion("rut_usuario", "Formato de RUT no válido"));}
     @Test
+    void aceptaRutConDigitoVerificadorK() {
+        comprobar(SOLICITUD.replace("20.345.678-6", "20.345.676-K"));}
+    @Test
     void rechazaDigitoVerificadorIncorrecto() {
         comprobar(SOLICITUD.replace("678-6", "678-5"),
                 new ErrorValidacion("rut_usuario", "Dígito verificador incorrecto"));}
+    @Test
+    void rechazaFechaConMesDeUnDigito() {
+        comprobar(SOLICITUD.replace("2026-11-10", "2026-1-10"),
+                new ErrorValidacion("fecha_prestamo", FORMATO_FECHA));}
     @Test
     void rechazaFechaDePrestamoInvalida() {
         comprobar(SOLICITUD.replace("2026-11-10", "2026-02-30"),
@@ -77,6 +84,9 @@ class PrestamoValidatorTest {
     void rechazaDevolucionAnteriorAlPrestamo() {
         comprobar(SOLICITUD.replace("2026-11-17", "2026-11-09"), new ErrorValidacion(
                 "fecha_devolucion", "La fecha de devolución debe ser posterior a la fecha de préstamo"));}
+    @Test
+    void rechazaCadenaNula() {
+        comprobar(null, new ErrorValidacion("cadena", "La cadena debe contener exactamente 5 campos"));}
     @Test
     void rechazaCadenaDeCuatroCampos() {
         comprobar("INF-0042,20.345.678-6,estudiante,2026-11-10",
